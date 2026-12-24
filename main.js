@@ -7,8 +7,6 @@ links.onclick = () => {
   links.classList.remove("open");
   menu.setAttribute("aria-expanded", false);
 };
-const tag = () =>
-  SITE.showDraftTags ? '<span class="draft">Draft</span>' : "";
 const art = {
   noise: Array.from(
     { length: 60 },
@@ -43,7 +41,7 @@ if ($("#cards")) {
   ).join("");
   $("#posts").innerHTML = POSTS.map(
     (p) =>
-      `<article class="card"><h3>${p.title}${tag()}</h3><p>${p.text[0]}</p><details><summary style="color:var(--acc);cursor:pointer;margin-top:10px">Read more</summary><p style="margin-top:10px">${p.text[1]}</p></details></article>`,
+      `<article class="card"><h3>${p.title}</h3><p>${p.text[0]}</p><details><summary style="color:var(--acc);cursor:pointer;margin-top:10px">Read more</summary><p style="margin-top:10px">${p.text[1]}</p></details></article>`,
   ).join("");
   $("#posts").querySelectorAll("details").forEach((details) => {
     const summary = details.querySelector("summary");

@@ -3,7 +3,6 @@ const SITE = {
   photo: "photo.jpg", // e.g. "photo.jpg" (put the file in this folder)
   video: "", // YouTube embed link (https://www.youtube.com/embed/ID) or "video.mp4"
   hobbies: [], // e.g. ["Painting", "Badminton"]
-  showDraftTags: true, // set false after you have checked every draft text
 };
 const PROJECTS = [
   {
