@@ -1,0 +1,471 @@
+:root {
+  --bg: #0b1020;
+  --card: #131a2e;
+  --line: #26304d;
+  --text: #e8ecf6;
+  --mute: #9aa6c4;
+  --acc: #4fd1c5;
+  --acc2: #a78bfa;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font:
+    16px/1.65 system-ui,
+    -apple-system,
+    Segoe UI,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+a {
+  color: var(--acc);
+  text-decoration: none;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--acc2);
+}
+.wrap {
+  max-width: 1040px;
+  margin: auto;
+  padding: 0 20px;
+}
+nav {
+  position: sticky;
+  top: 0;
+  background: #0b1020ee;
+  border-bottom: 1px solid var(--line);
+  z-index: 9;
+}
+nav .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 62px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+nav ul a {
+  color: var(--mute);
+  font-size: 14px;
+}
+nav ul a:hover {
+  color: var(--acc);
+}
+#menu {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+@media (max-width: 860px) {
+  #menu {
+    display: block;
+  }
+  nav ul {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    padding-bottom: 14px;
+  }
+  nav ul.open {
+    display: flex;
+  }
+}
+section {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--line);
+}
+h1 {
+  font-size: clamp(30px, 6vw, 52px);
+  line-height: 1.15;
+}
+h2 {
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 40px;
+  align-items: center;
+}
+.photo {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 3px solid var(--acc);
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+  background: var(--card);
+  justify-self: center;
+}
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .photo {
+    order: -1;
+    width: 190px;
+    height: 190px;
+  }
+}
+.role {
+  color: var(--acc);
+  font-weight: 600;
+  margin: 10px 0;
+}
+.mute {
+  color: var(--mute);
+}
+.btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--acc);
+  cursor: pointer;
+  background: none;
+  color: var(--acc);
+  font: inherit;
+}
+.btn.fill {
+  background: var(--acc);
+  color: #06201d;
+  font-weight: 600;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+.card svg {
+  width: 100%;
+  height: 150px;
+  background: #0e1528;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px 12px;
+  font-size: 14px;
+  background: #0e1528;
+}
+.time {
+  border-left: 2px solid var(--acc2);
+  padding-left: 20px;
+  display: grid;
+  gap: 22px;
+}
+.draft {
+  display: inline-block;
+  font-size: 12px;
+  border: 1px dashed #f6c453;
+  color: #f6c453;
+  border-radius: 6px;
+  padding: 0 8px;
+  margin-left: 8px;
+  font-weight: 400;
+}
+ul.list {
+  padding-left: 20px;
+}
+iframe,
+video {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 12px;
+}
+textarea {
+  width: 100%;
+  min-height: 90px;
+  background: #0e1528;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+}
+footer {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--mute);
+}
+
+/* ---- animation ---- */
+body {
+  background: radial-gradient(900px 500px at 85% -5%, #2a1f5c55, transparent),
+    radial-gradient(700px 500px at 0 35%, #0f4a4a44, transparent), var(--bg);
+}
+#net {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: 0 0;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--acc), var(--acc2));
+  z-index: 20;
+}
+section {
+  position: relative;
+}
+h1 {
+  background: linear-gradient(90deg, #fff, var(--acc), var(--acc2), #fff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 8s linear infinite;
+  padding-bottom: 4px;
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--acc), var(--acc2));
+  margin-top: 6px;
+  transition: width 0.8s 0.2s;
+}
+.reveal h2::after {
+  width: 0;
+}
+.reveal.in h2::after {
+  width: 56px;
+}
+.reveal > .wrap > * {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+.reveal > .wrap > *:nth-child(n + 2) {
+  transition-delay: 0.15s;
+}
+.reveal.in > .wrap > * {
+  opacity: 1;
+  transform: none;
+}
+.role::after {
+  content: "|";
+  animation: blink 1s step-end infinite;
+}
+.ring {
+  position: relative;
+  justify-self: center;
+  padding: 14px;
+}
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--acc),
+    transparent 30%,
+    var(--acc2) 60%,
+    transparent 90%,
+    var(--acc)
+  );
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
+  mask: radial-gradient(farthest-side, #0000 calc(100% - 4px), #000 0);
+  animation: spin 6s linear infinite;
+}
+.ring .photo {
+  display: grid;
+  animation: float 5s ease-in-out infinite;
+}
+.hero > div:first-child > * {
+  animation: rise 0.8s both;
+}
+.hero > div:first-child > :nth-child(2) {
+  animation:
+    rise 0.8s 0.1s both,
+    shine 8s linear infinite;
+}
+.hero > div:first-child > :nth-child(3) {
+  animation-delay: 0.2s;
+}
+.hero > div:first-child > :nth-child(4) {
+  animation-delay: 0.3s;
+}
+.hero > div:first-child > :nth-child(5) {
+  animation-delay: 0.4s;
+}
+.card {
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--acc);
+  box-shadow: 0 14px 34px #4fd1c533;
+}
+.card svg {
+  transition: transform 0.4s;
+}
+.card:hover svg {
+  transform: scale(1.04);
+}
+.btn {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px #4fd1c544;
+}
+.chip {
+  transition: 0.2s;
+}
+.chip:hover {
+  transform: scale(1.08);
+  border-color: var(--acc);
+  color: var(--acc);
+}
+nav ul a.active {
+  color: var(--acc);
+  border-bottom: 2px solid var(--acc);
+}
+.marquee {
+  overflow: hidden;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.marquee div {
+  display: flex;
+  gap: 44px;
+  width: max-content;
+  animation: scroll 28s linear infinite;
+  color: var(--mute);
+  font-weight: 600;
+  font-size: 20px;
+  white-space: nowrap;
+}
+.time > div {
+  position: relative;
+}
+.time > div::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--acc);
+  animation: pulse 2s infinite;
+}
+svg circle {
+  animation: pulse 2s infinite;
+}
+@keyframes shine {
+  to {
+    background-position: -300% 0;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 760px) {
+  .ring {
+    order: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  h1 {
+    color: var(--text);
+    background: none;
+  }
+}
