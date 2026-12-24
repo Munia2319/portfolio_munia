@@ -45,6 +45,12 @@ if ($("#cards")) {
     (p) =>
       `<article class="card"><h3>${p.title}${tag()}</h3><p>${p.text[0]}</p><details><summary style="color:var(--acc);cursor:pointer;margin-top:10px">Read more</summary><p style="margin-top:10px">${p.text[1]}</p></details></article>`,
   ).join("");
+  $("#posts").querySelectorAll("details").forEach((details) => {
+    const summary = details.querySelector("summary");
+    details.addEventListener("toggle", () => {
+      summary.textContent = details.open ? "Read less" : "Read more";
+    });
+  });
   $("#hobbies").innerHTML = SITE.hobbies.length
     ? SITE.hobbies.map((h) => `<span class="chip">${h}</span>`).join("")
     : '<span class="mute">Coming soon.</span>';
